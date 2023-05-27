@@ -1,0 +1,7 @@
+echo "Alignment Start" >> /stor/home/rh33396/DellyPipeline/run.log
+echo "Start Time $(date)" >> /stor/home/rh33396/DellyPipeline/run.log
+bwa mem reference_genome/GRCh38.p7.genome.fa exome_fastq/OPM1_PLB_p7_CL_Whole_T1_A2S4U_K03461_D1KLRACXX_ACATTGGC_L001_R1_001.fastq exome_fastq/OPM1_PLB_p7_CL_Whole_T1_A2S4U_K03461_D1KLRACXX_ACATTGGC_L001_R2_001.fastq > ../02-sam_to_bam/align-res.sam
+cd ../02-sam_to_bam/
+echo "Alignment End" >> /stor/home/rh33396/DellyPipeline/run.log
+echo "End Time $(date)" >> /stor/home/rh33396/DellyPipeline/run.log
+bash sam-to-bam-script

@@ -1,0 +1,17 @@
+#!/bin/bash
+s=$(tree -if $PWD  | grep "output\.vcf$")
+len_graph_dir="/stor/work/FRI-BigDataBio/raymondhong/DellyPipeline/Pindel_Data/graph_directory/length_graph"
+for f in $s;do
+	fn=$(basename $f)
+	dir=${len_graph_dir}/${fn}.graph
+	echo "NOW FILTERING FILE"
+	mkdir -p $dir
+	grep -v "##" $f > $dir/dataframe.tsv
+	table=$dir/dataframe.tsv 
+	cur_dir=$(pwd)
+	cd $dir
+	echo "NOW MAKING GRAPH"
+	x=$(pwd)
+	Rscript ../lengthgrapher.R $table $x
+	cd $cur_dir
+done

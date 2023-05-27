@@ -1,0 +1,22 @@
+#!/bin/bash
+
+res_dir=$1
+echo "Starting SAM->Bam Conversion and Preprocessing of BAM" >> "${res_dir}/run.log"
+echo "Start Time $(date)" >> "${res_dir}/run.log" >> "${res_dir}/run.log"
+echo "Convert to Bam" >> "${res_dir}/run.log" >> "${res_dir}/run.log"
+samtools view -S -b "${res_dir}/align-res.sam" > "${res_dir}/align-res.bam"
+echo "Collate" >> "${res_dir}/run.log"
+mkdir -p "${res_dir}/collation_folder"
+samtools collate "${res_dir}/align-res.bam" "${res_dir}/collation_folder/align-res-col"
+echo "Fixmate" >> "${res_dir}/run.log"
+samtools fixmate -m "${res_dir}/collation_folder/align-res-col.bam" "${res_dir}/align-res-fm.bam"
+echo "Sort" >> "${res_dir}/run.log"
+samtools sort "${res_dir}/align-res-fm.bam" > "${res_dir}/align-res-sort.bam"
+echo "Mark Duplicates" >> "${res_dir}/run.log"
+samtools markdup "${res_dir}/align-res-sort.bam" "${res_dir}/align-res-final.bam"
+echo "Index" >> "${res_dir}/run.log"
+samtools index "${res_dir}/align-res-final.bam"
+cd ../03-delly_call
+echo "Finished with SAM->BAM conversion" >> "${res_dir}/run.log"
+echo "End Time $(date)" >> "${res_dir}/run.log"
+#bash delly-run-script-multi $res_dir

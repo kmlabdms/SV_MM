@@ -1,0 +1,18 @@
+echo "Starting SAM->Bam Conversion and Preprocessing of BAM" >> /stor/home/rh33396/DellyPipeline/run.log
+echo "Start Time $(date)" >> /stor/home/rh33396/DellyPipeline/run.log
+echo "Convert to Bam" >> /stor/home/rh33396/DellyPipeline/run.log
+samtools view -S -b align-res.sam > align-res.bam
+echo "Collate" >> /stor/home/rh33396/DellyPipeline/run.log
+samtools collate align-res.bam collation_folder/align-res-col
+echo "Fixmate" >> /stor/home/rh33396/DellyPipeline/run.log
+samtools fixmate -m collation_folder/align-res-col.bam align-res-fm.bam
+echo "Sort" >> /stor/home/rh33396/DellyPipeline/run.log
+samtools sort align-res-fm.bam > align-res-sort.bam
+echo "Mark Duplicates" >> /stor/home/rh33396/DellyPipeline/run.log
+samtools markdup align-res-sort.bam ../03-delly_call/align-res-final.bam
+echo "Index" >> /stor/home/rh33396/DellyPipeline/run.log
+samtools index ../03-delly_call/align-res-final.bam
+cd ../03-delly_call
+echo "Finished with SAM->BAM conversion" >> /stor/home/rh33396/DellyPipeline/run.log
+echo "End Time $(date)" >> /stor/home/rh33396/DellyPipeline/run.log
+bash delly-run-script

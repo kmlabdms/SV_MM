@@ -1,0 +1,3 @@
+echo "Start Running" >> /stor/home/rh33396/DellyPipeline/run.log
+cd 01-align_fq
+bash align-script 

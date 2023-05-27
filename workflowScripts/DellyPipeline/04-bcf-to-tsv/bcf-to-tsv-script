@@ -1,0 +1,10 @@
+#!/bin/bash
+
+echo "Start VCF to BCF" >> "${res_dir}/run.log"
+echo "Start Time $(date)" >> "${res_dir}/run.log"
+bcftools view "${res_dir}/sv.bcf" > "${res_dir}/sv.vcf"
+egrep -v "^##" "${res_dir}/sv.vcf" > "${res_dir}/sv_dataframe.tsv"
+cd ../05-delly_analysis
+echo "End VCF to BCF" >> "${res_dir}/run.log"
+echo "End Time $(date)" >> "${res_dir}/run.log"
+#bash analysis-runner-script

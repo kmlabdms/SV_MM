@@ -1,0 +1,30 @@
+#!/bin/bash
+
+cur_dir=$(pwd)
+fasta_directory=$1
+fasta_list=$(ls $fasta_directory)
+cd $fasta_directory
+fasta_dir_abs=$(pwd)
+cd $cur_dir
+valid_files=$(grep ".*R1_001.fastq" <<< $fasta_list)
+count=1
+cd 02-sam_to_bam
+for file in $valid_files
+do
+	if [ $count -gt $2 ]
+	then
+		break
+	fi
+	#echo $file
+	filePair=${file::-12}
+	filePair="${filePair}R2_001.fastq"
+        fi2="${fasta_dir_abs}/${filePair}"
+        fi1="${fasta_dir_abs}/$file"
+	resultLoc="../results_folder/${file::-6}"
+	#echo $resultLoc
+	echo $fi2
+	echo $fi1
+	mkdir -p $resultLoc
+	bash sam-to-bam-script-multi $resultLoc $fi1 $fi2
+	count=$((count+1))
+done

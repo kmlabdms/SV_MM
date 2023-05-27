@@ -1,0 +1,2 @@
+echo "Run RScript" >> /stor/home/rh33396/DellyPipeline/run.log
+Rscript delly_bcf_analysis.R > analysis_results.txt 

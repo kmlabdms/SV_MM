@@ -1,0 +1,7 @@
+echo "Start run Delly" >> /stor/home/rh33396/DellyPipeline/run.log
+echo "Start Time: $(date)" >> /stor/home/rh33396/DellyPipeline/run.log
+delly call -g reference_genome/GRCh38.p7.genome.fa align-res-final.bam
+cd ../04-bcf_to_tsv
+echo "End run Delly" >> /stor/home/rh33396/DellyPipeline/run.log
+echo "End Time: $(date)" >> /stor/home/rh33396/DellyPipeline/run.log
+bash bcf-to-tsv-script

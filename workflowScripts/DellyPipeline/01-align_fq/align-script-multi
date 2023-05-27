@@ -1,0 +1,12 @@
+#!/bin/bash
+
+res_dir=$1
+fi1=$2
+fi2=$3
+echo "Working on Files ${fi1} and ${fi2}" >> "${res_dir}/run.log"
+echo "Alignment Start" >> "${res_dir}/run.log"
+echo "Start Time $(date)" >> "${res_dir}/run.log"
+bwa mem reference_genome/GRCh38.p7.genome.fa $fi1 $fi2 > "${res_dir}/align-res.sam"
+cd ../02-sam_to_bam/
+echo "Alignment End" >> "${res_dir}/run.log"
+echo "End Time $(date)" >> "${res_dir}/run.log"

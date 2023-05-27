@@ -1,0 +1,9 @@
+#!/bin/bash
+res_dir=$1
+echo "Start run Delly" >> "${res_dir}/run.log"
+echo "Start Time: $(date)" >> "${res_dir}/run.log"
+delly call -o "${res_dir}/sv.bcf" -x hg38-excl.tsv -g reference_genome/GRCh38.p7.genome.fa "${res_dir}/align-res-final.bam"
+cd ../04-bcf_to_tsv
+echo "End run Delly" >> "${res_dir}/run.log"
+echo "End Time: $(date)" >> "${res_dir}/run.log"
+#bash bcf-to-tsv-script-multi $res_dir

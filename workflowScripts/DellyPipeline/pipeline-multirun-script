@@ -1,0 +1,78 @@
+#!/bin/bash
+
+cur_dir=$(pwd)
+
+#Get directory containing fasta files
+fasta_directory=$1
+
+#Gets list of files in the fasta directory
+fasta_list=$(ls $fasta_directory)
+
+#Gets directory to save results
+result_directory=$2
+
+#Gets absolute path of fasta directory
+cd $fasta_directory
+fasta_dir_abs=$(pwd)
+
+#Gets absolute directory of result directory
+cd $cur_dir
+cd $result_directory
+result_dir_abs=$(pwd)
+
+#Takes only the valid files from the fasta list
+cd $cur_dir
+valid_files=$(grep ".*R1\.cat\.fastq" <<< $fasta_list)
+echo $valid_files
+count=1
+cd 01-align_fq
+echo "hello"
+#Iterates through the valid samples
+for file in $valid_files
+do
+	echo "yes"
+	if [ $count -gt $3 ]
+	then
+		break
+	fi
+	if [ $count -lt $4 ]
+	then
+		count=$((count+1))
+		echo $file
+		continue
+	fi	
+	echo "yes"
+	#Gera name of mate of the file
+	filePair=${file::-12}
+	filePair="${filePair}R2.cat.fastq"
+	echo $filePair
+	#Gets absolute file path of file + mate
+        fi2="${fasta_dir_abs}/${filePair}"
+        fi1="${fasta_dir_abs}/$file"
+
+	#Creates directory in result directory to put results
+	resultLoc="${result_dir_abs}/${file::-6}"
+	echo $resultLoc
+	mkdir -p $resultLoc
+	mkdir -p "${resultLoc}/graphs"
+
+	#Runs preprocessing + delly on the sample
+	bash align-script-multi $resultLoc $fi1 $fi2
+	
+	cd ../02-sam_to_bam
+	bash sam-to-bam-script-multi $resultLoc
+	
+	cd ../03-delly_call
+	bash delly-run-script-multi $resultLoc
+	
+	cd ../04-bcf_to_tsv
+	bash bcf-to-tsv-script-multi $resultLoc
+
+
+	#Generates corresponding R-graphs
+	#graph_loc="${resultLoc}/graphs"
+	#Rscript ../results_folder/aggregate_sample_stats.R "${resultLoc}/sv_dataframe.tsv" $graph_loc
+
+	count=$((count+1))
+	cd ../01-align_fq
+done
