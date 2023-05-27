@@ -1,0 +1,75 @@
+#!/bin/bash
+
+cur_dir=$(pwd)
+
+#Get directory containing bam files
+bam_abs_directory=/stor/work/FRI-BigDataBio/lsp655/KMS11_output/gatked_bam/
+#/stor/work/FRI-BigDataBio/lsp655/dataSources/new_bam_gatked/
+#bam_abs_directory=$1
+cd $bam_abs_directory
+
+#Gets list of bam files in the bam directory
+bam_list=$(ls *.bam)
+
+#store absolute path of result directory
+result_directory=/stor/work/FRI-BigDataBio/lsp655/KMS11_output/LUMPY/
+#/stor/work/FRI-BigDataBio/lsp655/LUMPY/newBAMFileOutput/
+#result_directory=$2
+#result_directory=/stor/work/FRI-BigDataBio/lsp655/svaba_output/output/full-run/resultDirectory3
+
+
+echo "have initialised all variables"
+echo Will produce annotated VCF for $num_bam BAM files
+
+count=1
+
+
+for file in $bam_list
+do
+	echo "Producing VCFs for file " "$count" 
+	#move into result directory
+	cd $result_directory
+
+	#Creates directory in result directory to put results
+	resultLoc="${result_directory}/${file}/"
+	#echo TEST_SEE_HERE
+	#echo "$resultLoc"
+	mkdir -p "$resultLoc"
+	cd $resultLoc
+
+	#step 1: make extract discordant paired-end alignments
+	#start timer
+	SECONDS=0
+	samtools view -b -F 1294 $bam_abs_directory/$file > ./$file.discordants.unsorted.bam 2>./$file.run.log
+	#end timer
+	step1Duration=$SECONDS
+	echo "Extract Discordant Paired-End Alignments: $(($step1Duration / 60)) minutes and $(($step1Duration % 60)) seconds elapsed." >> ./time.breakdown.log
+
+	#step 2: extract split-read alignments
+	SECONDS=0
+	samtools view -h $bam_abs_directory/$file \
+    		| /stor/work/FRI-BigDataBio/lsp655/workflowScripts/LUMPY_pipeline/extractSplitReads_BwaMem -i stdin \
+    		| samtools view -Sb - \
+    	> ./$file.splitters.unsorted.bam 2>./$file.run.log
+	step2Duration=$SECONDS
+	echo "Extract Split-Read Alignments: $(($step2Duration / 60)) minutes and $(($step2Duration % 60)) seconds elapsed." >> ./time.breakdown.log
+
+	#step 3: sort both alignments
+	SECONDS=0
+	samtools sort $file.discordants.unsorted.bam -o $file.discordants.bam 2>./$file.run.log
+	samtools sort $file.splitters.unsorted.bam -o $file.splitters.bam 2>./$file.run.log
+	step3Duration=$SECONDS
+	echo "Sort both alignments: $(($step3Duration / 60)) minutes and $(($step3Duration % 60)) seconds elapsed." >> ./time.breakdown.log
+
+
+	#step 4: run lumpy to make vcf
+	SECONDS=0
+	lumpyexpress -B $bam_abs_directory/$file -S ./$file.splitters.bam -D ./$file.discordants.bam  2>./$file.run.log
+	step4Duration=$SECONDS
+	echo "Run LUMPY to make VCF: $(($step4Duration / 60)) minutes and $(($step4Duration % 60)) seconds elapsed." >> ./time.breakdown.log
+
+	#output time
+	let totalTime=step1Duration+step2Duration+step3Duration+step4Duration
+	echo "Total time taken: $(($totalTime / 60)) minutes and $(($totalTime % 60)) seconds elapsed." >> ./time.total.log
+	let count=$count+1	
+done
