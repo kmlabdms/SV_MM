@@ -1,0 +1,109 @@
+---
+title: "Untitled"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## R Markdown
+
+
+```{r}
+library(ggplot2)
+```
+
+Numbers come from each tool's SV counts. Can be seen below proportion graph.
+
+```{r}
+df <- data.frame(
+  sv_type = rep(c("BND", "DEL", "DUP", "INV", "Other"), each = 4),
+  tool = rep(c("Smoove", "Delly", "BreakDancer", "SvABA"), 5),
+  proportion = c(1418/5102,21496/582113, 0,1, 2075/5102,549143/582113, 437330/456481,0,  1499/5102,4740/582113,0/456481,0,110/5102,6734/582113,3089/456481,0,0,0,(7225+8787+50)/456481,0)
+  )
+df
+```
+
+
+```{r}
+p <- ggplot(df, aes(x = tool, y = proportion))+
+  geom_col(aes(fill = sv_type), width = 0.7) + coord_flip()
+p
+```
+
+
+
+
+
+
+
+### Smoove - numbers come from bedpe files
+
+
+
+
+
+
+
+
+```{r}
+data <- data.frame(
+  name=c("BND","DUP","DEL", "INV") ,  
+  value=c(1418, 1499, 2075, 110)
+  #total = 5102
+  )
+ggplot(data, aes(x=name, y=value)) + 
+   geom_col(color="black", fill="blue") + scale_y_log10() + ggtitle("Smoove SV Type Counts") + labs(x="SV Type", y="Occurrences")
+
+```
+
+### Delly  - numbers come from bedpe files
+
+
+```{r}
+data <- data.frame(
+  name=c("BND","DUP","DEL", "INV") ,  
+  value=c(21496, 4740, 549143, 6734)
+  #total = 582113
+  )
+ggplot(data, aes(x=name, y=value)) + 
+   geom_col(color="black", fill="orange") + scale_y_log10() + ggtitle("Delly SV Type Counts") + labs(x="SV Type", y="Occurrences")
+
+```
+
+
+### BreakDancer
+
+
+```{r}
+data <- data.frame(
+  name=c("DEL", "INV", "INS", "ITX", "CTX") ,
+  value=c(437330, 3089, 50, 8787, 7225)
+  #456481
+  )
+ggplot(data, aes(x=name, y=value)) + 
+   geom_col(color="black", fill="red") + scale_y_log10() + ggtitle("BreakDancer SV Type Counts") + labs(x="SV Type", y="Occurrences")
+
+```
+
+
+
+
+### SvABA
+
+
+```{r}
+data <- data.frame(
+  name=c("BND") ,  
+  value=c(155945)
+  )
+ggplot(data, aes(x=name, y=value)) + 
+   geom_col(color="black", fill="green") + scale_y_log10() + ggtitle("SvABA SV Type Counts") + labs(x="SV Type", y="Occurrences")
+
+```
+
+
+
+
+

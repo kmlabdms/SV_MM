@@ -1,0 +1,35 @@
+---
+title: "SV-counts-tool"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## R Markdown
+
+### # of SVs each tool identified
+
+```{r}
+data <- data.frame(
+  name=c("Delly","SvABA", "BreakDancer", "Smoove") ,  
+  value=c(371770, 599091, 456481, 6520)
+  #total = 5102
+  )
+ggplot(data, aes(x=name, y=value)) + geom_col(aes(fill = name)) + scale_y_log10() + ggtitle("# of SVs identified by each tool") + labs(x="Tool", y="# of SVs identified") + scale_fill_manual(values =c("#FF0000", "#FFA500", "#0000FF", "#00FF00"))
+
+```
+
+
+### # of genes each tool identified
+
+```{r}
+data <- data.frame(
+  name=c("Delly","SvABA", "BreakDancer", "Smoove") ,  
+  value=c(43290, 13178, 2576, 12068)
+  #total = 5102
+  )
+ggplot(data, aes(x=name, y=value)) + geom_col(aes(fill = name)) + scale_y_log10() + ggtitle("# of genes identified by each tool") + labs(x="Tool", y="# of genes identified") + scale_fill_manual(values =c("#FF0000", "#FFA500", "#0000FF", "#00FF00"))
+
+```

@@ -1,0 +1,76 @@
+---
+title: "Untitled"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## R Markdown
+
+
+```{r}
+library(ggplot2)
+```
+
+### Smoove - numbers come from bedpe files
+
+```{r}
+data <- data.frame(
+  name=c("BND","DUP","DEL", "INV") ,  
+  value=c(1418, 1499, 2075, 110)
+  )
+ggplot(data, aes(x=name, y=value)) + 
+   geom_col(color="black", fill="blue") + scale_y_log10() + ggtitle("Smoove SV Type Counts") + labs(x="SV Type", y="Occurrences")
+
+```
+
+### Delly  - numbers come from bedpe files
+
+
+```{r}
+data <- data.frame(
+  name=c("BND","DUP","DEL", "INV") ,  
+  value=c(21496, 4740, 549143, 6734)
+  )
+ggplot(data, aes(x=name, y=value)) + 
+   geom_col(color="black", fill="orange") + scale_y_log10() + ggtitle("Delly SV Type Counts") + labs(x="SV Type", y="Occurrences")
+
+```
+
+
+### BreakDancer
+
+
+```{r}
+data <- data.frame(
+  name=c("DEL", "INV", "INS", "ITX", "CTX") ,
+  value=c(437330, 3089, 50, 8787, 7225)
+  )
+ggplot(data, aes(x=name, y=value)) + 
+   geom_col(color="black", fill="red") + scale_y_log10() + ggtitle("BreakDancer SV Type Counts") + labs(x="SV Type", y="Occurrences")
+
+```
+
+
+
+
+### SvABA
+
+
+
+```{r}
+data <- data.frame(
+  name=c("BND") ,  
+  value=c(155945)
+  )
+ggplot(data, aes(x=name, y=value)) + 
+   geom_col(color="black", fill="green") + scale_y_log10() + ggtitle("SvABA SV Type Counts") + labs(x="SV Type", y="Occurrences")
+
+```
+
+
+
+
+
