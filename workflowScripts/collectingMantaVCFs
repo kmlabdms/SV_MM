@@ -1,0 +1,14 @@
+#!/bin/bash
+
+source_directory=/stor/work/FRI-BigDataBio/rh33396/Manta/MantaResults/
+cd "$source_directory" || echo "can not find directory" | exit
+result_directory=/stor/work/FRI-BigDataBio/lsp655/manta/manta_indels_vcfs
+
+#/stor/work/FRI-BigDataBio/rh33396/Manta/MantaResults/ARD_JJKsccE7_p16_CL_Whole_T1_TSE61_K01497_D06VTACXX_CGATGT.markdup.bam/results/variants
+#ARD_JJKsccE7_p16_CL_Whole_T1_TSE61_K01497_D06VTACXX_CGATGT.markdup.bam/results/variants/
+for folder in $(ls)
+do
+	ln -s $source_directory$folder/results/variants/candidateSmallIndels.vcf $result_directory/$folder.vcf
+	cd $source_directory
+done
+echo Done

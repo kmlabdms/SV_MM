@@ -1,0 +1,9 @@
+bam_abs_directory=/stor/work/FRI-BigDataBio/lsp655/data_sources/newBAMFiles/
+cd $bam_abs_directory
+#bam_list=$(ls *.bam)
+
+for file in $(ls *.bam)
+do
+	samtools index $file
+done
+	

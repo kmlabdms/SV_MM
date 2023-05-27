@@ -1,0 +1,6 @@
+#!/bin/bash
+
+echo "1st @param: absolute path of directory containing bam files"
+echo "2nd @param: absolue path of directory to save results"
+echo "3rd @param: absolute path to fasta file"
+echo "4th @param: absolute path to gff file"

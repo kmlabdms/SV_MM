@@ -1,0 +1,89 @@
+#!/bin/bash
+
+cur_dir=$(pwd)
+
+#Get directory containing bam files
+bam_abs_directory=$1
+cd $bam_abs_directory
+#echo $(pwd)
+
+#Gets list of bam files in the bam directory
+#bam_list=(ls $bam_abs_directory)
+#bam_list=$(ls $bam_abs_directory| egrep *.bam$)
+bam_list=$(ls *.bam)
+
+echo "This is what is stored in bam_list"
+echo $bam_list
+#cd $cur_dir
+
+#Get number of bam files
+num_bam= ls | egrep -c '*.bam$'
+
+#Gets directory to save results
+result_directory=$2
+
+#Gets absolute path result directory
+cd "$result_directory" || echo "can't find directory" | exit
+result_dir_abs=$(pwd)
+
+#Get absolute path to fasta file
+fasta_abs_path=$3
+
+#Get absolute path to gff file
+gff_abs_path=$4
+
+echo "have initialised all variables"
+echo Will produce annotated VCF for $num_bam BAM files
+
+count=1
+
+#alias gatk= /stor/work/FRI-BigDataBio/jwr2735/test_pipeline/exome_test/req-files/gatk/gatk
+
+#Iterates through the bam files for each sample (assuming each sample has one merged BAM file
+#with read groups and marked duplicates)
+for file in $bam_list
+do
+	echo "Producing annotated VCF for file " "$count" 
+
+	#Creates directory in result directory to put results
+	resultLoc="${result_dir_abs}/${file}/"
+	#echo TEST_SEE_HERE
+	#echo "$resultLoc"
+	mkdir -p "$resultLoc"
+
+	#Runs workflow
+	cd $resultLoc || echo failed | exit
+	touch run.log
+	echo "Start Running" >> ./run.log
+	
+	
+
+	# is it bad if I use default parameters?
+	SECONDS=0
+	/stor/work/FRI-BigDataBio/jwr2735/test_pipeline/exome_test/req-files/gatk/gatk AddOrReplaceReadGroups --INPUT $bam_abs_directory/$file --OUTPUT gatkStepOne.bam \
+	--RGLB lib1 --RGPL ILLUMINA --RGPU unit --RGSM 20 
+	gatkDuration=$SECONDS
+	echo "GATK Adding Missing Read Group Tags: $(($gatkDuration / 60)) minutes and $(($gatkDuration % 60)) seconds elapsed." >> ./run.log
+	SECONDS=0
+	samtools index gatkStepOne.bam
+	indexDuration=$SECONDS
+	echo "Samtools Indexing: $(($indexDuration / 60)) minutes and $(($indexDuration % 60)) seconds elapsed." >> ./run.log
+	SECONDS=0
+	smoove call -o ./ --processes 2 --fasta "$fasta_abs_path" --name initialVCFStepTwo --excludechroms '~^GL,~^K,~^J' \
+	./gatkStepOne.bam
+	initialVCFCreationDuration=$SECONDS
+	echo "Smoove Initial VCF: $(($initialVCFCreationDuration / 60)) minutes and $(($initialVCFCreationDuration % 60)) seconds elapsed." >> ./run.log
+	SECONDS=0
+	smoove genotype -x --fasta "$fasta_abs_path" -o ./ --name genotypedVCFStepThree-g --vcf ./initialVCFStepTwo-smoove.vcf.gz ./gatkStepOne.bam
+	genotypedVCFDuration=$SECONDS
+	echo "Smoove Genotype VCF: $(($genotypedVCFDuration / 60)) minutes and $(($genotypedVCFDuration % 60)) seconds elapsed." >> ./run.log
+	SECONDS=0
+	smoove annotate --gff "$gff_abs_path" genotypedVCFStepThree-g-smoove.genotyped.vcf.gz| bgzip -c > annotatedVCFfinal.vcf.gz
+	annotatedVCFDuration=$SECONDS
+	echo "Smoove Annotate VCF: $(($annotatedVCFDuration / 60)) minutes and $(($annotatedVCFDuration % 60)) seconds elapsed." >> ./run.log
+	echo "Workflow Completed!" >> ./run.log
+	let totalTime=gatkDuration+indexDuration+initialVCFCreationDuration+genotypedVCFDuration+annotatedVCFDuration 
+	echo "Total time taken: $(($totalTime / 60)) minutes and $(($totalTime % 60)) seconds elapsed." >> ./run.log
+
+	count=$((count+1))	
+done
