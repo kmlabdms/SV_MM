@@ -1,4 +1,4 @@
-# SV_MM
+# Whole-Genome-Based, Whole-Exome-Derived Structural Variant Pipelines in Multiple Myeloma
 
 Code for the paper: Whole-Genome-Based, Whole-Exome-Derived Structural Variant Pipelines in Multiple Myeloma
 
