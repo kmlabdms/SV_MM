@@ -6,3 +6,5 @@ Smoove requires BAM files with no read group tags. Read group tags were removed 
 Like my SvABA script, my smoove scripts creates stores the output for each input folder into separate directories. To collate all the VCFs into one directory by running collectingVCFs.sh
 
 Now, let’s collect all the BAM files with no read group tags by running collectingBAMfiles.sh
+
+Approx runtime: 20 minutes for each sample (including time for removing RG tags and re-indexing, smoove commands themselves take 3 minutes)
