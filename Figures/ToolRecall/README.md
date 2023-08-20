@@ -1,1 +1,2 @@
 - Input: A directory of VCF files from a given tool. This can be found here and be made available upon request (too large to upload to Github): livecomp01.ccbb.utexas.edu:/stor/work/FRI-BigDataBio/mm_analysis_output/structural_variants/summary
+- After running find_SVs on input, the following table was made and plotted in this Google Spreadsheet: https://docs.google.com/spreadsheets/d/1JnDrmUiw5X2KmcH0SY9NaJmqFYTSKKwt6CHHToF9gAs/edit?usp=sharing
