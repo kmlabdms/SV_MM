@@ -31,6 +31,5 @@ Cutoff: += 1000 bps
 
 In Visualising overlap.xlsx, the above output is put into a table and a bar graph is formed (which is Figure 6 itself). 
 
-Figure 12 (Proportional distribution of characterized SVs across tools) & Figure 13 (Distribution of characterized SVs across cell lines):
-
+Figure 12 (Proportional distribution of characterized SVs across tools) & Figure 13 (Distribution of characterized SVs across cell lines): Code specific to these two figures can be seen after the header "Adding tools column to characterised SVs"
 
