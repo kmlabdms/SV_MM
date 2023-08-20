@@ -1,0 +1,150 @@
+---
+title: "Circos plots for overlapping SV output"
+output: html_notebook
+path on gsafcomp: /stor/work/FRI-BigDataBio/lsp655/SV-circosplots.Rmd
+---
+
+
+## Installing Packages
+
+
+```{r}
+install.packages('BioCircos', repos="http://cran.us.r-project.org")
+
+library(dplyr)
+library(ggplot2)
+library(BioCircos)
+library(stringr)
+BioCircos()
+```
+
+## Defining Generalized Methods
+
+```{r}
+out <- knitr::kable(...)
+cat(gsub('\\bNA\\b', '  ', out), sep='\n')
+```
+
+
+```{r}
+save_graph <- function(file_name){
+  ggsave(paste(save_file_path, "/", file_name, sep=""));
+}
+
+true_print <- function(txt){
+  cat(txt, "\n")
+}
+
+split_col <- function(txt){
+  strsplit(txt, ";")
+}
+
+parse_point <- function(alt_str){
+  split_ary <- (strsplit(as.character(alt_str), "[]:[]"))
+  for (word in split_ary[[1]]){
+    if (!is.na(as.numeric(word))){
+      return(as.numeric(word))
+    }
+  }
+}
+
+
+parse_chr <- function(alt_str){
+    print(alt_str)
+  split_ary <- (strsplit(as.character(alt_str), "[]:[]"))
+  
+  for (word in split_ary[[1]]){
+    if (grepl("chr", word)){
+      return((substr(word,4,nchar(word))))
+    }
+  }
+}
+```
+
+
+```{r}
+produceCircosPlot <-function(table_file_path) {
+  table <- read.csv(file = table_file_path)
+  res_pos <- unlist(lapply(table$POS2, parse_point))
+  res_chr <- lapply(table$CHROM2, parse_chr)
+  st_pos <- unlist(lapply(table$POS1, parse_point))
+  st_chr <- lapply(table$CHROM1, parse_chr)
+  link_names = 1:length(res_pos)
+  tracklist = BioCircosBackgroundTrack("myBackgroundTrack", minRadius = 0, maxRadius = 1,
+                                     borderSize = 0, fillColors = "#EEFFEE")
+  tracklist = tracklist + BioCircosLinkTrack('Links', st_chr, st_pos,(st_pos+1), res_chr, res_pos, (res_pos+1), maxRadius = 1, displayLabel = FALSE, color = "#CC0000")
+  BioCircos(tracklist, genomeFillColor = "Spectral",
+          chrPad = 0.02, displayGenomeBorder = FALSE, yChr =  TRUE,
+          genomeTicksDisplay = FALSE,  genomeLabelTextSize = "14pt", genomeLabelDy = 0)
+}
+```
+
+
+## Circos plots for SVs shared by N tools $\pm$ K bps
+
+
+
+Note that circos plots were only produced when # of SVs shared by N tools with 
+$\pm$ K bps < 1000 SVs. Plots showing more than 1000 SVs were akin to red circles
+
+NOTE: Make sure .csv files ONLY have chr1-22. Look at section 2 of ComputingSVBurdens.ipynb for helping doing this
+
+
+### Circos plot for SVs shared by 3 tools $\pm$ 0 bps
+
+```{r}
+produceCircosPlot("/stor/work/FRI-BigDataBio/lsp655/SVsSharedBy3Tools-margin:1bps-Chr1To22Only.csv")
+```
+### Circos plot for SVs shared by 4 tools $\pm$ 10 bps
+
+
+```{r}
+produceCircosPlot("/stor/work/FRI-BigDataBio/lsp655/SVsSharedBy4Tools-margin:10bps-Chr1To22Only.csv")
+```
+
+### Circos plot for SVs shared by 4 tools $\pm$ 0 bps
+
+
+```{r}
+produceCircosPlot(table_file_path = "/stor/work/FRI-BigDataBio/lsp655/overlapSVs/SVsSharedBy4Tools-margin:1bps-Chr1To22Only.csv")
+```
+### Circos plot for SVs shared by 5 tools $\pm$ 1000 bps
+
+
+```{r}
+produceCircosPlot("/stor/work/FRI-BigDataBio/lsp655/overlapSVs/SVsSharedBy5Tools-margin:1000bps-Chr1To22Only.csv")
+
+```
+
+### Circos plot for SVs shared by 5 tools $\pm$ 100 bps
+
+
+```{r}
+produceCircosPlot("/stor/work/FRI-BigDataBio/lsp655/overlapSVs/SVsSharedBy5Tools-margin:100bps-Chr1To22Only.csv")
+```
+### Circos plot for SVs shared by 5 tools $\pm$ 10 bps
+
+
+
+```{r}
+produceCircosPlot("/stor/work/FRI-BigDataBio/lsp655/overlapSVs/SVsSharedBy5Tools-margin:10bps-Chr1To22Only.csv")
+```
+### Circos plot for SVs shared by 5 tools $\pm$ 0 bps
+
+```{r}
+produceCircosPlot("/stor/work/FRI-BigDataBio/lsp655/overlapSVs/SVsSharedBy5Tools-margin:1bps-Chr1To22Only.csv")
+```
+### Circos plot for INA6's characterised SVs$\pm$ 0 bps
+
+
+
+```{r}
+produceCircosPlot("/stor/work/FRI-BigDataBio/lsp655/overlapSVs/INA6-SVsSharedBy3Tools-margin:100bps-Chr1To22Only.csv")
+
+```
+
+
+
+
+
+
