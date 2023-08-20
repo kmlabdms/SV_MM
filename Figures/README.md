@@ -3,5 +3,7 @@ How subdirectories line up with figures in the paper:
 - CircosPlot: Figure 7 (Circos plots of SVs identified by N tools ± k bps)
 - SV/Count: Figure 1a (Vertical bar chart of the # SVs detected by each tool)
 - SV/Proportion: Figure 1c (Horizontal bar chart displaying the distribution of SV types in each tool’s detected SVs)
+- RuntimeGraph&Clustering: Figure 2 (Relationship between read count and runtime)
+- 
 
 In each subdirectory, scripts and input to scripts are included for reproducing figures 
