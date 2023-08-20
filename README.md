@@ -9,6 +9,7 @@ Paths for input, intermediary and output files (can be made available at request
 - Input bam file directory: livecomp01.ccbb.utexas.edu:/stor/work/FRI-BigDataBio/mm_analysis_output/structural_variants/old_bam_files/mark-duplicates/
 - Tool output: livecomp01.ccbb.utexas.edu:/stor/work/FRI-BigDataBio/mm_analysis_output/structural_variants/summary
 - BAM files w/ no RG tags: gsafcomp01.ccbb.utexas.edu:/stor/work/FRI-BigDataBio/lsp655/dataSources/BAM_files
+- Raw FASTQ files from WES were obtained on 67 MM cell lines from Dr. Jonathan Keats (https://www.keatslab.org/home) is available upon request.
 
 Visual methodology summary figure:
 ![alt text](WorkflowPic.png)
