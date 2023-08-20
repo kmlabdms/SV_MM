@@ -1,1 +1,1 @@
-Input: A directory of VCF files from a given tool. This can be found here and be made available upon request (too large to upload to Github): livecomp01.ccbb.utexas.edu:/stor/work/FRI-BigDataBio/mm_analysis_output/structural_variants/summary
+- Input: A directory of VCF files from a given tool. This can be found here and be made available upon request (too large to upload to Github): livecomp01.ccbb.utexas.edu:/stor/work/FRI-BigDataBio/mm_analysis_output/structural_variants/summary
