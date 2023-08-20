@@ -1,1 +1,2 @@
-Input files: counts, time_table.csv
+- Input files: read_counts, time_table.csv
+- Corresponding figure in paper: Figure 2 (Relationship between read count and runtime)
