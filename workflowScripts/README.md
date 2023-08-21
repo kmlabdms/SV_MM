@@ -5,3 +5,6 @@ Paths for input, intermediary and output files (can be made available at request
 Bam file directory: livecomp01.ccbb.utexas.edu:/stor/work/FRI-BigDataBio/mm_analysis_output/structural_variants/old_bam_files/mark-duplicates/
 Tool output: livecomp01.ccbb.utexas.edu:/stor/work/FRI-BigDataBio/mm_analysis_output/structural_variants/summary
 BAM files w/ no RG tags: gsafcomp01.ccbb.utexas.edu:/stor/work/FRI-BigDataBio/lsp655/dataSources/BAM_files
+
+Visual methodology summary figure:
+![alt text](../WorkflowPic.png)
