@@ -1,3 +1,5 @@
+In each subdirectory, scripts and input to scripts are included for reproducing figures 
+
 How subdirectories line up with figures in the paper:
 - toolSV&GeneCounts: Figure 1a (Vertical bar chart of the # SVs detected by each tool)
 - SvType: Figure 1c (Horizontal bar chart displaying the distribution of SV types in each tool’s detected SVs)
@@ -9,8 +11,7 @@ How subdirectories line up with figures in the paper:
 - MostFrequentGenesAndConcordanceGeneOverlap: Figure 8 (Top 10 most frequent genes in each tool’s output) and Figure 9 (Concordance plot of gene overlap between tools)
 - SVHotspot: Figure 10 (SV hotspots in characterized SVs) and Figure 11 (Homogenously typed SV hotspots)
 
+When trying to reproduce figures, note that figure x may depend on prior figures (e.g. the SVHotspot folder uses output from the OverlapSV folder)
 
-In each subdirectory, scripts and input to scripts are included for reproducing figures 
-
-Figures not included here: 
-- Fig1b
+Visual methodology summary figure:
+![alt text](../WorkflowPic.png)
