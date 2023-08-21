@@ -1,0 +1,278 @@
+########################################################
+######             SV-HotSpot v1.0.0              ######
+########################################################
+ SVs file              : /stor/work/FRI-BigDataBio/lsp655/svHotspot/Overlap/input/SVsSharedBy3Tools-margin:100bps.bedpe
+ Genome name           : hg38
+ Sliding window size   : 100000
+ Sliding window step   : 1000
+ Output directory      : /stor/work/FRI-BigDataBio/lsp655/svHotspot/Overlap/output/SVsSharedBy3Tools-margin:100bps.bedpe/sv-hotspot-output
+ Annotation file       : /stor/work/FRI-BigDataBio/lsp655/svHotspot/SV-Hotspot/annotations/hg38/genes.bed
+ peakPick window size  : 100
+ peakPick minimum SD   : 5
+ % of samples cutoff   : 10
+ Expression file       : 0
+ Copy number file      : 0
+ Amplification cutoff  : 2.8
+ Deletion cutoff       : 0.5
+ Genes of interest     : 0
+ Region of interest    : 0
+ Chromosomes to analyze: chr1,chr2,chr3,chr4,chr5,chr6,chr7,chr8,chr9,chr10,chr11,chr12,chr13,chr14,chr15,chr16,chr17,chr18,chr19,chr20,chr21,chr22
+ SV types to analyze   : ALL
+ Peak merge distance   : 10000
+ Number of nearby genes: 1
+ ChIP-Seq cov. file    : 0
+ Statistical test      : wilcox.test
+ Plot top peaks        : 10
+ ChIP-seq coverage     : ChIP-seq-cov.
+ Left extension size   : 0
+ Right extension size  : 0
+ % of samples to merge : 5
+ # of stop-merge peaks : 0
+########################################################
+
+
+--------------------------------------------------
+Input Verification Step
+--------------------------------------------------
+Checking structural variants file format...PASS.
+Checking annotation file format...PASS.
+
+--------------------------------------------------
+STEP 1: Identifying Peaks (hotspot regions) 
+--------------------------------------------------
+Segmenting the genome into sliding windows
+Chromosomes to segment:
+ [1] "chr1"  "chr2"  "chr3"  "chr4"  "chr5"  "chr6"  "chr7"  "chr8"  "chr9" 
+[10] "chr10" "chr11" "chr12" "chr13" "chr14" "chr15" "chr16" "chr17" "chr18"
+[19] "chr19" "chr20" "chr21" "chr22"
+chr1 
+chr2 
+chr3 
+chr4 
+chr5 
+chr6 
+chr7 
+chr8 
+chr9 
+chr10 
+chr11 
+chr12 
+chr13 
+chr14 
+chr15 
+chr16 
+chr17 
+chr18 
+chr19 
+chr20 
+chr21 
+chr22 
+Overlapping breakpoints with sliding windows
+Splitting the overlapped file by chromosome
+Summarizing sample counts for chromosome chr1 
+Reading window data...
+248957 unique windows were found
+Summarizing...
+Counting samples for "ALL" structural variants... 248957 windows reported (including windows w/o count).
+Counting samples for "BND" structural variants... 248957 windows reported (including windows w/o count).
+Summarizing sample counts for chromosome chr10 
+Reading window data...
+133798 unique windows were found
+Summarizing...
+Counting samples for "ALL" structural variants... 133798 windows reported (including windows w/o count).
+Counting samples for "INV" structural variants... 133798 windows reported (including windows w/o count).
+Counting samples for "BND" structural variants... 133798 windows reported (including windows w/o count).
+Summarizing sample counts for chromosome chr11 
+Reading window data...
+135087 unique windows were found
+Summarizing...
+Counting samples for "ALL" structural variants... 135087 windows reported (including windows w/o count).
+Counting samples for "BND" structural variants... 135087 windows reported (including windows w/o count).
+Counting samples for "INV" structural variants... 135087 windows reported (including windows w/o count).
+Counting samples for "DEL" structural variants... 135087 windows reported (including windows w/o count).
+Summarizing sample counts for chromosome chr12 
+Reading window data...
+133276 unique windows were found
+Summarizing...
+Counting samples for "ALL" structural variants... 133276 windows reported (including windows w/o count).
+Counting samples for "BND" structural variants... 133276 windows reported (including windows w/o count).
+Counting samples for "INV" structural variants... 133276 windows reported (including windows w/o count).
+Summarizing sample counts for chromosome chr13 
+Reading window data...
+114365 unique windows were found
+Summarizing...
+Counting samples for "ALL" structural variants... 114365 windows reported (including windows w/o count).
+Counting samples for "BND" structural variants... 114365 windows reported (including windows w/o count).
+Summarizing sample counts for chromosome chr14 
+Reading window data...
+107044 unique windows were found
+Summarizing...
+Counting samples for "ALL" structural variants... 107044 windows reported (including windows w/o count).
+Counting samples for "BND" structural variants... 107044 windows reported (including windows w/o count).
+Summarizing sample counts for chromosome chr15 
+Reading window data...
+101992 unique windows were found
+Summarizing...
+Counting samples for "ALL" structural variants... 101992 windows reported (including windows w/o count).
+Counting samples for "BND" structural variants... 101992 windows reported (including windows w/o count).
+Counting samples for "DEL" structural variants... 101992 windows reported (including windows w/o count).
+Counting samples for "INV" structural variants... 101992 windows reported (including windows w/o count).
+Summarizing sample counts for chromosome chr16 
+Reading window data...
+90339 unique windows were found
+Summarizing...
+Counting samples for "ALL" structural variants... 90339 windows reported (including windows w/o count).
+Counting samples for "INV" structural variants... 90339 windows reported (including windows w/o count).
+Counting samples for "BND" structural variants... 90339 windows reported (including windows w/o count).
+Summarizing sample counts for chromosome chr17 
+Reading window data...
+83258 unique windows were found
+Summarizing...
+Counting samples for "ALL" structural variants... 83258 windows reported (including windows w/o count).
+Counting samples for "BND" structural variants... 83258 windows reported (including windows w/o count).
+Summarizing sample counts for chromosome chr18 
+Reading window data...
+80374 unique windows were found
+Summarizing...
+Counting samples for "ALL" structural variants... 80374 windows reported (including windows w/o count).
+Counting samples for "BND" structural variants... 80374 windows reported (including windows w/o count).
+Summarizing sample counts for chromosome chr19 
+Reading window data...
+58618 unique windows were found
+Summarizing...
+Counting samples for "ALL" structural variants... 58618 windows reported (including windows w/o count).
+Counting samples for "BND" structural variants... 58618 windows reported (including windows w/o count).
+Counting samples for "DEL" structural variants... 58618 windows reported (including windows w/o count).
+Counting samples for "INV" structural variants... 58618 windows reported (including windows w/o count).
+Summarizing sample counts for chromosome chr2 
+Reading window data...
+242194 unique windows were found
+Summarizing...
+Counting samples for "ALL" structural variants... 242194 windows reported (including windows w/o count).
+Counting samples for "BND" structural variants... 242194 windows reported (including windows w/o count).
+Counting samples for "INV" structural variants... 242194 windows reported (including windows w/o count).
+Counting samples for "DEL" structural variants... 242194 windows reported (including windows w/o count).
+Summarizing sample counts for chromosome chr20 
+Reading window data...
+64445 unique windows were found
+Summarizing...
+Counting samples for "ALL" structural variants... 64445 windows reported (including windows w/o count).
+Counting samples for "INV" structural variants... 64445 windows reported (including windows w/o count).
+Counting samples for "BND" structural variants... 64445 windows reported (including windows w/o count).
+Summarizing sample counts for chromosome chr21 
+Reading window data...
+46710 unique windows were found
+Summarizing...
+Counting samples for "ALL" structural variants... 46710 windows reported (including windows w/o count).
+Counting samples for "BND" structural variants... 46710 windows reported (including windows w/o count).
+Counting samples for "INV" structural variants... 46710 windows reported (including windows w/o count).
+Summarizing sample counts for chromosome chr22 
+Reading window data...
+50819 unique windows were found
+Summarizing...
+Counting samples for "ALL" structural variants... 50819 windows reported (including windows w/o count).
+Counting samples for "BND" structural variants... 50819 windows reported (including windows w/o count).
+Summarizing sample counts for chromosome chr3 
+Reading window data...
+198296 unique windows were found
+Summarizing...
+Counting samples for "ALL" structural variants... 198296 windows reported (including windows w/o count).
+Counting samples for "BND" structural variants... 198296 windows reported (including windows w/o count).
+Summarizing sample counts for chromosome chr4 
+Reading window data...
+190215 unique windows were found
+Summarizing...
+Counting samples for "ALL" structural variants... 190215 windows reported (including windows w/o count).
+Counting samples for "BND" structural variants... 190215 windows reported (including windows w/o count).
+Counting samples for "INV" structural variants... 190215 windows reported (including windows w/o count).
+Counting samples for "DEL" structural variants... 190215 windows reported (including windows w/o count).
+Summarizing sample counts for chromosome chr5 
+Reading window data...
+181539 unique windows were found
+Summarizing...
+Counting samples for "ALL" structural variants... 181539 windows reported (including windows w/o count).
+Counting samples for "BND" structural variants... 181539 windows reported (including windows w/o count).
+Summarizing sample counts for chromosome chr6 
+Reading window data...
+170806 unique windows were found
+Summarizing...
+Counting samples for "ALL" structural variants... 170806 windows reported (including windows w/o count).
+Counting samples for "BND" structural variants... 170806 windows reported (including windows w/o count).
+Counting samples for "DEL" structural variants... 170806 windows reported (including windows w/o count).
+Summarizing sample counts for chromosome chr7 
+Reading window data...
+159346 unique windows were found
+Summarizing...
+Counting samples for "ALL" structural variants... 159346 windows reported (including windows w/o count).
+Counting samples for "BND" structural variants... 159346 windows reported (including windows w/o count).
+Counting samples for "DEL" structural variants... 159346 windows reported (including windows w/o count).
+Summarizing sample counts for chromosome chr8 
+Reading window data...
+145139 unique windows were found
+Summarizing...
+Counting samples for "ALL" structural variants... 145139 windows reported (including windows w/o count).
+Counting samples for "BND" structural variants... 145139 windows reported (including windows w/o count).
+Summarizing sample counts for chromosome chr9 
+Reading window data...
+138395 unique windows were found
+Summarizing...
+Counting samples for "ALL" structural variants... 138395 windows reported (including windows w/o count).
+Counting samples for "BND" structural variants... 138395 windows reported (including windows w/o count).
+
+Call structural variant peaks (hotspots)
+Reading sliding window sample count...
+Chromosomes to analyze:
+ [1] "chr1"  "chr2"  "chr3"  "chr4"  "chr5"  "chr6"  "chr7"  "chr8"  "chr9" 
+[10] "chr10" "chr11" "chr12" "chr13" "chr14" "chr15" "chr16" "chr17" "chr18"
+[19] "chr19" "chr20" "chr21" "chr22"
+chr1 
+Number of peaks:  11 
+chr2 
+Number of peaks:  3 
+chr3 
+chr4 
+Number of peaks:  2 
+chr5 
+Number of peaks:  1 
+chr6 
+chr7 
+Number of peaks:  11 
+chr8 
+chr9 
+Number of peaks:  3 
+chr10 
+Number of peaks:  3 
+chr11 
+Number of peaks:  1 
+chr12 
+Number of peaks:  5 
+chr13 
+chr14 
+chr15 
+Number of peaks:  3 
+chr16 
+Number of peaks:  1 
+chr17 
+Number of peaks:  1 
+chr18 
+chr19 
+Number of peaks:  2 
+chr20 
+Number of peaks:  2 
+chr21 
+Number of peaks:  1 
+chr22 
+
+--------------------------------------------------
+STEP 2: Annotating Peaks 
+--------------------------------------------------
+Summarizing annotated peaks...Done.
+
+------------------------------------------------------------------------------------
+STEP 3: Determining the association between SVs and the expression of nearby genes
+-------------------------------------------------------------------------------------
+To determine the association between SVs and gene expression, both expression and copy number data are required. 
+
+--------------------------------------------------
+STEP 4: Visualizing hotspot regions 
+--------------------------------------------------
