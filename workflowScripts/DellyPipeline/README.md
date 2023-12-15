@@ -3,7 +3,7 @@ To install Delly:
 2. conda activate Delly
 3. conda install -c bioconda delly
 
-There are 5 subfolders for the 5 steps for running Delly 
+There are 5 subfolders for the 5 steps for running Delly. Each subfolder has their own scripts.
 
 1. 01-align_fastq: Fasta files aligned to the GRCh38.p7 reference genome using bwa mem. Run 01-align_fastq/align-script-multi on your input folder of fastq files
 
