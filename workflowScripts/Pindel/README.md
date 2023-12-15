@@ -1,5 +1,4 @@
-Conda installation link:https://anaconda.org/bioconda/pindel
-To install pindel:
+To install pindel (https://anaconda.org/bioconda/):
 1. conda create --name runPindel
 2. conda activate runPindel
 3. conda install -c bioconda pindel
