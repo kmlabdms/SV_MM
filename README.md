@@ -1,6 +1,7 @@
 # Whole-Genome-Based, Whole-Exome-Derived Structural Variant Pipelines in Multiple Myeloma
 
 Code for the paper: Whole-Genome-Based, Whole-Exome-Derived Structural Variant Pipelines in Multiple Myeloma
+
 Authors: Lokesh Pugalenthi, Rahul Nanduri, Raymond Hong, Rohit Prasad, Dhivya Arasappan, Jeanne Kowalski-Muegge
 
 The workflowScripts folder contains scripts and documentation on how to run each particular SV caller. The figures folder also contains scripts and documentation on how each figure was made. 
