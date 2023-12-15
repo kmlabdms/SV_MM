@@ -11,7 +11,7 @@ How subdirectories line up with figures in the paper:
 - MostFrequentGenesAndConcordanceGeneOverlap: Figure 8 (Top 10 most frequent genes in each tool’s output) and Figure 9 (Concordance plot of gene overlap between tools)
 - SVHotspot: Figure 10 (SV hotspots in characterized SVs) and Figure 11 (Homogenously typed SV hotspots)
 
-When trying to reproduce figures, note that figure x may depend on prior figures (e.g. the SVHotspot folder uses output from the OverlapSV folder)
+When trying to reproduce figures, note that figure x may depend on prior figures (e.g. To replicate Figure 10 in the SVHotspot folder, you'll need output from previous figures e.g. Figure 6 in the OverlapSV folder). Each figure's folder will clearly state the required input and expected output. 
 
 Visual methodology summary figure:
 ![alt text](../WorkflowPic.png)
