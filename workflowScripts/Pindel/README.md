@@ -1,5 +1,10 @@
 Conda installation link:https://anaconda.org/bioconda/pindel
+To install pindel:
+1. conda create --name runPindel
+2. conda activate runPindel
+3. conda install -c bioconda pindel
 
+There are 4 steps to run Pindel on your directory of BAM files:
 
 1. On a directory of BAM files, run configcreator_multiple.sh. An alternative is configcreator.sh
 
