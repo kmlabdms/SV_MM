@@ -4,9 +4,7 @@ Code for the paper: Whole-Genome-Based, Whole-Exome-Derived Structural Variant P
 
 Authors: Lokesh Pugalenthi, Rahul Nanduri, Raymond Hong, Rohit Prasad, Dhivya Arasappan, Jeanne Kowalski-Muegge
 
-The workflowScripts folder contains scripts and documentation on how to run each particular SV caller. The figures folder also contains scripts and documentation on how each figure was made. 
-
-To replicate our results, first follow the README instructions in workflowScripts/. Then, follow the README instructions in the figures folder.
+To replicate our results, first follow the [README instructions in workflowScripts/](https://github.com/kmlabdms/SV_MM/blob/main/workflowScripts/README.md). Then, follow the [README instructions in the figures folder] (https://github.com/kmlabdms/SV_MM/blob/main/Figures/README.md).
 
 Paths for input, intermediary and output files: 
 - Input BAM files: please read [README in workflowScripts/](https://github.com/kmlabdms/SV_MM/blob/main/workflowScripts/README.md)
