@@ -1,6 +1,6 @@
 Each folder above contains scripts and documentation on how to run a particular SV detector tool.
 
-To replicate our results, please run the tools on a directory of BAM files in the following order:
+To replicate our results, please view these folders in the following order:
 1. SvABA
 2. Smoove
 3. LUMPY
