@@ -9,9 +9,7 @@ To replicate our results, please view these folders in the following order:
 6. Delly
 7. Pindel
 
-Unfortunately, our bam files are only available at request as it's not possible to store 800GB on GitHub. For future reference, here is where they're stored on our local servers
-- BAM files: livecomp01.ccbb.utexas.edu:/stor/work/FRI-BigDataBio/mm_analysis_output/structural_variants/old_bam_files/mark-duplicates/
-- BAM files with no RG tags: gsafcomp01.ccbb.utexas.edu:/stor/work/FRI-BigDataBio/lsp655/dataSources/BAM_files
+Unfortunately, our bam files are only available at request as it's not possible to store 800GB on GitHub.
 
 All of this is also discussed in this single Google doc: https://docs.google.com/document/d/1h2ZLEd0cc-WI8nefZpcryQyxiM_Kl_DKRW_7kjZWNWA/edit?usp=sharing
 Visual methodology summary figure:
