@@ -11,6 +11,5 @@ To replicate our results, please view these folders in the following order:
 
 Unfortunately, our bam files are only available at request as it's not possible to store 800GB on GitHub.
 
-All of this is also discussed in this single Google doc: https://docs.google.com/document/d/1h2ZLEd0cc-WI8nefZpcryQyxiM_Kl_DKRW_7kjZWNWA/edit?usp=sharing
 Visual methodology summary figure:
 ![alt text](../WorkflowPic.png)
