@@ -1,2 +1,2 @@
 - Corresponding figure in paper: Figure 2c
-- Look at Proportion subdirectory to see scripts and input to scripts for figure above. 
+- Look at Proportion subdirectory to see scripts and input to scripts for figure 2c. Count directory produces figure for raw counts, which is not included in the paper
