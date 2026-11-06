@@ -5,7 +5,7 @@ How subdirectories line up with figures in the paper:
 - SvType: Figure 2c 
 - RuntimeGraph&Clustering: Figure 3 and Supplementary Figure 1 
 - ToolRecall: Figure 4 
-- RecallAcrossCellLine: Figure 5 and Supplementary Figure 2
+- RecallAcrossCellLine: Supplementary Table 1 and Figure ?
 - OverlapSV: Figure ?, Figure ? (Proportional distribution of characterized SVs across tools), Figure ? (Distribution of characterized SVs across cell lines)
 - CircosPlot: Supplementary Figure 3 (Circos plots of SVs identified by N tools ± k bps)
 - MostFrequentGenesAndConcordanceGeneOverlap: Figure 6 (Top 10 most frequent genes in each tool’s output) and Figure 7 (Concordance plot of gene overlap between tools)
