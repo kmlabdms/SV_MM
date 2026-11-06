@@ -11,4 +11,4 @@ Locations of input, intermediary and output files:
 
 
 Visual methodology summary figure:
-![alt text](Workflow_11_06_2026.jpg)
+![alt text](Workflow_11_06_2026_V2.jpg)
