@@ -7,8 +7,8 @@ How subdirectories line up with figures in the paper:
 - ToolRecall: Figure 4 
 - RecallAcrossCellLine: Supplementary Table 1 and Supplementary Figure 2
 - OverlapSV: Figure 5
-- CircosPlot: Supplementary Figure 3 (Circos plots of SVs identified by N tools ± k bps)
-- MostFrequentGenesAndConcordanceGeneOverlap: Figure 6 (Top 10 most frequent genes in each tool’s output) and Figure 7 (Concordance plot of gene overlap between tools)
+- CircosPlot: Supplementary Figure 3 
+- MostFrequentGenesAndConcordanceGeneOverlap: Figure 6 and Figure 7 
 - SVHotspot: Not included in paper
 
 When trying to reproduce figures, note that figure x may depend on prior figures. Each figure's folder will clearly state the required input and expected output. 
