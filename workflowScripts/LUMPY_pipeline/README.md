@@ -7,4 +7,4 @@ Note that LUMPY is Smoove's predecessor.
 4. run LUMPY_pipeline_script
 
 5. Like my SvABA script, my LUMPY script stores the output for each input file into separate directories.
-To collate all the VCFs into one directory, adapt this script: https://github.com/kmlabdms/SV_MM/blob/main/workflowScripts/collectingVCFs.sh
+To collate all the VCFs into one directory, use this script: https://github.com/kmlabdms/SV_MM/blob/main/workflowScripts/collectingVCFs.sh. Output is here: https://github.com/kmlabdms/SV_MM/tree/main/Figures/OverlapSV/VCFWithoutHeaders/LUMPY
