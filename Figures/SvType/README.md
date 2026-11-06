@@ -1,2 +1,2 @@
-- Corresponding figure in paper: Figure 1c (Horizontal bar chart displaying the distribution of SV types in each tool’s detected SVs)
-- Look at Proportion subdirectory to see scripts and input to scripts for figure above. Counts subdirectory produces the same figure with raw counts of SV types for each tool (which is not included in paper)
+- Corresponding figure in paper: Figure 2c
+- Look at Proportion subdirectory to see scripts and input to scripts for figure above. 
