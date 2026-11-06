@@ -1,3 +1,3 @@
-- Corresponding figure in the paper: Figure 3 (Tool recall of experimentally derived SVs)
-- Input: A directory of VCF files from a given tool. This can be found for each caller here: livecomp01.ccbb.utexas.edu:/stor/work/FRI-BigDataBio/mm_analysis_output/structural_variants/summary. This can be made available upon request (too large to upload to Github)
+- Corresponding figure in the paper: Figure 4
+- Input: A directory of VCF files from a given tool. This can be made available upon request (too large to upload to Github)
 - After running find_SVs on each tool's VCF directories, a table of each SV call's recall was made. This was plotted in this Google Spreadsheet: https://docs.google.com/spreadsheets/d/1JnDrmUiw5X2KmcH0SY9NaJmqFYTSKKwt6CHHToF9gAs/edit?usp=sharing
