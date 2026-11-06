@@ -14,4 +14,4 @@ How subdirectories line up with figures in the paper:
 When trying to reproduce figures, note that figure x may depend on prior figures (e.g. To replicate Figure 10 in the SVHotspot folder, you'll need output from previous figures e.g. Figure 6 in the OverlapSV folder). Each figure's folder will clearly state the required input and expected output. 
 
 Visual methodology summary figure:
-![alt text](../WorkflowPic_11_06_2026_V2.jpg)
+![alt text](../Workflow_11_06_2026_V2.jpg)
