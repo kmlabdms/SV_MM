@@ -1,6 +1,4 @@
-# Whole-Genome-Based, Whole-Exome-Derived Structural Variant Pipelines in Multiple Myeloma
-
-Code for the paper: Whole-Genome-Based, Whole-Exome-Derived Structural Variant Pipelines in Multiple Myeloma
+# Benchmarking Structural Variant Detection in Whole-Exom Sequence of 67 Multiple Myeloma Cell Lines
 
 Authors: Lokesh Pugalenthi, Rahul Nanduri, Raymond Hong, Rohit Prasad, Dhivya Arasappan, Jeanne Kowalski-Muegge
 
