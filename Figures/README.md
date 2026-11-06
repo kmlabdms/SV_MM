@@ -9,9 +9,8 @@ How subdirectories line up with figures in the paper:
 - OverlapSV: Figure 5
 - CircosPlot: Supplementary Figure 3 
 - MostFrequentGenesAndConcordanceGeneOverlap: Figure 6 and Figure 7 
-- SVHotspot: Not included in paper
 
-When trying to reproduce figures, note that figure x may depend on prior figures. Each figure's folder will clearly state the required input and expected output. 
+When trying to reproduce figures, note that figures may depend on prior figures. Each figure's folder will clearly state the required input and expected output. 
 
 Visual methodology summary figure:
 ![alt text](../Workflow_11_06_2026_V2.jpg)
