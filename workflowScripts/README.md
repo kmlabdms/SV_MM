@@ -9,7 +9,7 @@ To replicate our results, please view these folders in the following order:
 6. Delly
 7. Pindel
 
-Unfortunately, our bam files are only available at request as it's not possible to store 800GB on GitHub.
+Our bam files can be made available upon request as they are too large (800GB) to strore on GitHub.
 
 Visual methodology summary figure:
 ![alt text](../Workflow_11_06_2026_V2.jpg)
