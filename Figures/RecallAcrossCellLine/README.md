@@ -1,4 +1,4 @@
-- Figures in Paper: Figure 4 (Recall of each cell line’s experimentally determined SVs) and Figure 5 (K-means analysis of recall results)
-- Input: RecallFigure.csv. This was generated from SV_MM/Figures/ToolRecall
-- Figure 4: From the input, a choropleth table was manually made in word. 
-- Figure 5 Output: See clustering results in the notebook above
+- Figures in Paper: Supplementary Table 1 and Supplementary Figure 2
+- Input: RecallFigure.csv
+- Supplementary Table 1: From the input, a choropleth table was manually made in word. 
+- Supplementary Figure 2: See clustering results in the notebook above
