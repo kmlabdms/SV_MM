@@ -1,6 +1,6 @@
 # Benchmarking Structural Variant Detection in Whole-Exom Sequence of 67 Multiple Myeloma Cell Lines
 
-Authors: Lokesh Pugalenthi, Rahul Nanduri, Raymond Hong, Rohit Prasad, Dhivya Arasappan, Jeanne Kowalski-Muegge
+Authors: Lokesh Pugalenthi, Rahul Nanduri, Raymond Hong, Maya Ylagan, Rohit Prasad, Dhivya Arasappan, Jeanne Kowalski-Muegge
 
 To replicate our results, first follow the [README instructions in the folder workflowScripts.](https://github.com/kmlabdms/SV_MM/blob/main/workflowScripts/). Then, follow the [README instructions in the figures folder.](https://github.com/kmlabdms/SV_MM/blob/main/Figures/)
 
